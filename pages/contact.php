@@ -21,6 +21,16 @@ if(count($erreurs) === 0){
 
   $done = 'Contact ajouté avec succès';
 
+  $contacts = file_exists($contactsFile) ? json_decode(file_get_contents($contactsFile)) : [];
+
+
+  $contacts[] = [
+    'nom' => $nom,
+    'email' => $email,
+    'message' => $message
+  ];
+
+  file_put_contents($contactsFile, json_encode($contacts, JSON_PRETTY_PRINT));
 }
 }
 ?>
