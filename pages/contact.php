@@ -1,39 +1,4 @@
-
-<?php
-$contactsFile = 'contacts.json';
-$erreurs = [];
-
-if($_SERVER['REQUEST_METHOD'] == 'POST'){
-  $nom = trim(filter_input(INPUT_POST, 'nom', FILTER_SANITIZE_SPECIAL_CHARS));
-  if(empty($nom)){
-    $erreurs['erreurNom'] = 'il faut entrer un nom';
-  }
-  $email = trim($_POST['email']);
-  if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
-    $erreurs['erreurEmail'] = 'Email invalid';
-  }
-  $message = trim($_POST['message']);
-  if(empty($message)){
-    $erreurs['erreurMessage'] = 'il faut entrer un message';
-  }
-
-if(count($erreurs) === 0){
-
-  $done = 'Contact ajouté avec succès';
-
-  $contacts = file_exists($contactsFile) ? json_decode(file_get_contents($contactsFile)) : [];
-
-
-  $contacts[] = [
-    'nom' => $nom,
-    'email' => $email,
-    'message' => $message
-  ];
-
-  file_put_contents($contactsFile, json_encode($contacts, JSON_PRETTY_PRINT));
-}
-}
-?>
+<?php include 'contactValidation.php'; ?>
 
 <section class="container mx-auto py-16">
   <h1 class="<?php echo $done ? 'text-green-400 font-bold p-[15px] mb-[5px] border' : ''?>" ><?php echo $done ?? '' ?></h1>
